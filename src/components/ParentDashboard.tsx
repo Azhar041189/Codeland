@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Star,
   TrendingUp,
+  Users,
   X,
 } from 'lucide-react';
 import { WORLDS } from '../data/worlds';
@@ -18,6 +19,7 @@ interface ParentDashboardProps {
   progress: PlayerProgress;
   onUpdateSettings: (patch: Partial<ParentSettings>) => void;
   onResetProgress: () => void;
+  onSwitchProfile?: () => void;
   onClose: () => void;
 }
 
@@ -25,6 +27,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
   progress,
   onUpdateSettings,
   onResetProgress,
+  onSwitchProfile,
   onClose,
 }) => {
   const [unlocked, setUnlocked] = useState(false);
@@ -144,14 +147,26 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 cursor-pointer"
-          >
-            <X className="h-4 w-4" />
-            <span>Return to Game</span>
-          </button>
+          <div className="flex items-center gap-2">
+            {onSwitchProfile && (
+              <button
+                type="button"
+                onClick={onSwitchProfile}
+                className="flex items-center gap-1.5 rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs sm:text-sm font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+              >
+                <Users className="h-4 w-4" />
+                <span>Switch Learner</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+              <span>Return to Game</span>
+            </button>
+          </div>
         </header>
 
         {/* Body */}

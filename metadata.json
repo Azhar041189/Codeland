@@ -1,6 +1,6 @@
 {
-  "name": "CODELAND – The Magical Coding Adventure",
-  "description": "An immersive 3D coding adventure game teaching children aged 4–5 programming foundations, logical thinking, Python, and Java through playful visual blocks and 7 magical worlds.",
+  "name": "CODELAND - The Magical Coding Adventure",
+  "description": "An immersive 3D coding adventure game teaching children aged 4-5 programming foundations, logical thinking, Python, and Java through playful visual blocks and 7 magical worlds.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
