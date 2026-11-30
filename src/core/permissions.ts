@@ -94,7 +94,7 @@ export const AGE_POLICIES: Record<AgeBand, AgePolicy> = {
     requireParentalConsent: true,
     requireParentGateToSwitch: false,
     aiMode: 'guided_scoped',
-    allowedNavigation: ['home', 'visual_studio', 'code_academy', 'worlds', 'learn', 'achievements', 'governance'],
+    allowedNavigation: ['home', 'visual_studio', 'code_academy', 'codi_ai', 'worlds', 'learn', 'achievements', 'governance'],
   },
   ages_11_14: {
     ageBand: 'ages_11_14',
@@ -112,7 +112,7 @@ export const AGE_POLICIES: Record<AgeBand, AgePolicy> = {
     requireParentalConsent: true,
     requireParentGateToSwitch: false,
     aiMode: 'structured_tutor',
-    allowedNavigation: ['home', 'code_academy', 'visual_studio', 'learn', 'ai_lab', 'worlds', 'achievements', 'governance'],
+    allowedNavigation: ['home', 'code_academy', 'codi_ai', 'visual_studio', 'learn', 'ai_lab', 'worlds', 'achievements', 'governance'],
   },
   ages_15_17: {
     ageBand: 'ages_15_17',
@@ -130,7 +130,7 @@ export const AGE_POLICIES: Record<AgeBand, AgePolicy> = {
     requireParentalConsent: true,
     requireParentGateToSwitch: false,
     aiMode: 'technical_mentor',
-    allowedNavigation: ['home', 'code_academy', 'learn', 'ai_lab', 'visual_studio', 'worlds', 'achievements', 'governance'],
+    allowedNavigation: ['home', 'code_academy', 'codi_ai', 'learn', 'ai_lab', 'visual_studio', 'worlds', 'achievements', 'governance'],
   },
   adult: {
     ageBand: 'adult',
@@ -148,7 +148,7 @@ export const AGE_POLICIES: Record<AgeBand, AgePolicy> = {
     requireParentalConsent: false,
     requireParentGateToSwitch: false,
     aiMode: 'full_vibe_workflow',
-    allowedNavigation: ['home', 'code_academy', 'learn', 'ai_lab', 'visual_studio', 'worlds', 'achievements', 'governance'],
+    allowedNavigation: ['home', 'code_academy', 'codi_ai', 'learn', 'ai_lab', 'visual_studio', 'worlds', 'achievements', 'governance'],
   },
 };
 

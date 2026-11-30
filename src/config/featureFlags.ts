@@ -53,8 +53,8 @@ export const FEATURE_FLAGS: Record<FeatureFlagKey, FeatureFlagSpec> = {
   aiFoundationsSimulator: {
     key: 'aiFoundationsSimulator',
     enabled: true,
-    phase: 'Phase 1',
-    description: 'Interactive educational ML decision-boundary simulation (explicitly labeled as simulated).',
+    phase: 'Phase 4',
+    description: 'Full 6-level AI Academy: Foundations, ML Classifier, Neural Net Viz, Tokens/Attention, Prompt Lab, and RAG/Embeddings.',
   },
   visualProgrammingStudio: {
     key: 'visualProgrammingStudio',
@@ -70,7 +70,7 @@ export const FEATURE_FLAGS: Record<FeatureFlagKey, FeatureFlagSpec> = {
   },
   codiAiGateway: {
     key: 'codiAiGateway',
-    enabled: false,
+    enabled: true,
     phase: 'Phase 3',
     description: 'Server-side provider-independent CODI AI tutor with age-scoped policy enforcement.',
   },

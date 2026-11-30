@@ -32,11 +32,11 @@
 | **Phase 2** | Expanded Visual Programming Studio (`src/modules/visualStudio/`) | Verified | 4 challenges, step debugger, variable watch, live Python/JS code |
 | **Phase 2** | Programming Academy (`src/modules/codeAcademy/`) | Verified | 12 tested labs across Python, Java, JS/TS & sandboxed Web Dev |
 | **Phase 2** | Prerequisite Curriculum & Adaptive Mastery Graph | Verified | Prerequisite unlocking + mastery counters wired across tracks |
-| **Phase 3** | Express Modular Server (`server.ts`, `/api/v1/*`) | Not Started | Switch dev script to `tsx server.ts` |
-| **Phase 3** | Provider-Independent AI Gateway + Server-Side Safety Policies | Not Started | Upgrade `@google/genai` >= 2.29.1; confirm free vs paid model tier |
-| **Phase 3** | Age-Aware **CODI AI** Companion & Tutor (Restricted A / Guided B / Full C–D) | Not Started | Phase 3 AI Gateway |
-| **Phase 4** | AI Academy Levels 1–3 (Interactive ML, Decision Trees, Neural Net Viz) | Not Started | Clearly labeled browser simulations (not real training) |
-| **Phase 4** | AI Academy Levels 4–6 (Attention/Tokenizers, Prompt Lab, RAG/Evals) | Not Started | Phase 3 AI Gateway |
+| **Phase 3** | Express Modular Server (`server.ts`, `/api/v1/*`) | Verified | Serves Vite dev middleware / static dist + `/api/v1/*` |
+| **Phase 3** | Provider-Independent AI Gateway + Server-Side Safety Policies | Verified | `@google/genai` 3.6.1 (`gemini-4-hydrogen`), PII scrub, injection block, quotas |
+| **Phase 3** | Age-Aware **CODI AI** Companion & Tutor (`src/modules/codiAi/`) | Verified | Server-enforced age policies (blocked for 4–6 open chat), Socratic UI |
+| **Phase 4** | AI Academy Levels 1–3 (`src/modules/aiAcademy/`) | Verified | Rules vs Learning, ML Linear Classifier, 2→2→1 Neural Net Visualizer |
+| **Phase 4** | AI Academy Levels 4–6 (`src/modules/aiAcademy/`) | Verified | Subword Tokenizer & Self-Attention, Prompt Rubric + CODI Live Test, 4D Vector RAG |
 | **Phase 5** | AI Agent Academy (Visual Agent Workflow Builder + Simulated Tools) | Not Started | Phase 3 AI Gateway |
 | **Phase 5** | Virtual Robotics & Automation Lab (Sensors, Motors, 2D/3D Arena) | Not Started | Reusable Three.js / Canvas simulation layer |
 | **Phase 6** | Vibe Coding Studio (File Tree, Editor, Checkpoints, Sandboxed Preview) | Not Started | Strict CSP sandboxed iframe + Web Workers |

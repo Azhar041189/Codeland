@@ -4,6 +4,7 @@ import {
   Award,
   BookOpen,
   Blocks,
+  Bot,
   CheckCircle2,
   Code2,
   Compass,
@@ -37,9 +38,10 @@ import { getTotalStars, getWorldCompletedCount } from '../../engine/storage';
 import { WorldId } from '../../types/game';
 import { ACADEMY_LESSONS } from '../codeAcademy/curriculumData';
 import { ProgrammingAcademy } from '../codeAcademy/ProgrammingAcademy';
+import { AI_ACADEMY_LEVELS, AiAcademyHub } from '../aiAcademy/AiAcademyHub';
+import { CodiTutorPanel } from '../codiAi/CodiTutorPanel';
 import { VISUAL_CHALLENGES } from '../visualStudio/visualEngine';
 import { VisualProgrammingStudio } from '../visualStudio/VisualProgrammingStudio';
-import { AiFoundationsSimulator } from './AiFoundationsSimulator';
 import { LessonModal } from './LessonModal';
 
 interface ExperienceWorkspaceProps {
@@ -57,8 +59,9 @@ const NAV_META: Record<NavSectionId, { label: string; icon: React.ComponentType<
   home: { label: 'Home', icon: Home },
   visual_studio: { label: 'Visual Studio', icon: Blocks },
   code_academy: { label: 'Code Academy', icon: Code2 },
+  codi_ai: { label: 'CODI AI', icon: Bot },
   learn: { label: 'Curriculum Graph', icon: GitBranch },
-  ai_lab: { label: 'AI Lab', icon: FlaskConical },
+  ai_lab: { label: 'AI Academy', icon: FlaskConical },
   worlds: { label: '3D Worlds', icon: Compass },
   achievements: { label: 'Mastery', icon: Award },
   governance: { label: 'Safety & Data', icon: ShieldCheck },
@@ -405,12 +408,14 @@ export const ExperienceWorkspace: React.FC<ExperienceWorkspaceProps> = ({
           />
         )}
 
-        {/* AI LAB TAB (Only reachable when allowed by age policy) */}
+        {/* CODI AI TUTOR TAB */}
+        {activeTab === 'codi_ai' && allowedNav.includes('codi_ai') && (
+          <CodiTutorPanel profile={profile} isLightTheme={isYoungCreator} />
+        )}
+
+        {/* AI ACADEMY TAB (Levels 1-6, age-gated) */}
         {activeTab === 'ai_lab' && allowedNav.includes('ai_lab') && (
-          <AiFoundationsSimulator
-            completed={profile.simulatorExercisesCompleted.includes('linear_classifier_v1')}
-            onComplete={() => onCompleteSimulator('linear_classifier_v1')}
-          />
+          <AiAcademyHub profile={profile} onCompleteLab={onCompleteSimulator} />
         )}
 
         {/* 3D WORLDS BRIDGE TAB */}
@@ -506,9 +511,9 @@ export const ExperienceWorkspace: React.FC<ExperienceWorkspaceProps> = ({
                 </div>
               </div>
               <div className="rounded-2xl border border-slate-700/30 p-4">
-                <div className={`text-xs ${mutedText}`}>AI Simulations</div>
+                <div className={`text-xs ${mutedText}`}>AI Academy Labs</div>
                 <div className="mt-1 font-display text-2xl font-bold tabular-nums">
-                  {profile.simulatorExercisesCompleted.length}
+                  {profile.simulatorExercisesCompleted.length} / {AI_ACADEMY_LEVELS.length}
                 </div>
               </div>
             </div>

@@ -426,7 +426,7 @@ export default function LittleExplorersApp({
   }, [persistProgress]);
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-slate-900">
+    <div className="relative h-screen w-screen overflow-hidden select-none bg-slate-900">
       {/* Isolated Full-Viewport 3D Three.js Stage */}
       <CodelandStage
         screen={screen}
@@ -464,6 +464,15 @@ export default function LittleExplorersApp({
           onToggleLanguage={handleToggleLanguage}
           onToggleSound={handleToggleSound}
           onOpenParents={() => setShowParents(true)}
+          onOpenUniverseHub={
+            onSwitchProfile
+              ? () => {
+                  audioEngine.stopSpeaking();
+                  audioEngine.stopMusic();
+                  onSwitchProfile();
+                }
+              : undefined
+          }
         />
       )}
 

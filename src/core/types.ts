@@ -13,6 +13,7 @@ export type NavSectionId =
   | 'worlds'
   | 'visual_studio'
   | 'code_academy'
+  | 'codi_ai'
   | 'learn'
   | 'ai_lab'
   | 'achievements'

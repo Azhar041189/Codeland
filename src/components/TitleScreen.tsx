@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Globe, Play, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
+import { Globe, LayoutGrid, Play, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
 import { UI_TEXT } from '../data/translations';
 import { LanguageCode } from '../types/game';
 
@@ -11,6 +11,7 @@ interface TitleScreenProps {
   onToggleLanguage: () => void;
   onToggleSound: () => void;
   onOpenParents: () => void;
+  onOpenUniverseHub?: () => void;
 }
 
 export const TitleScreen: React.FC<TitleScreenProps> = ({
@@ -21,6 +22,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onToggleLanguage,
   onToggleSound,
   onOpenParents,
+  onOpenUniverseHub,
 }) => {
   const t = UI_TEXT[lang];
 
@@ -59,14 +61,26 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenParents}
-          className="pointer-events-auto flex items-center gap-2 rounded-2xl bg-slate-900/90 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer whitespace-nowrap"
-        >
-          <ShieldCheck className="h-4 w-4 text-amber-400" />
-          <span>{t.parentCorner}</span>
-        </button>
+        <div className="pointer-events-auto flex items-center gap-2">
+          {onOpenUniverseHub && (
+            <button
+              type="button"
+              onClick={onOpenUniverseHub}
+              className="flex items-center gap-2 rounded-2xl bg-indigo-600/95 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer whitespace-nowrap"
+            >
+              <LayoutGrid className="h-4 w-4 text-sky-200" />
+              <span>Universe Hub</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onOpenParents}
+            className="flex items-center gap-2 rounded-2xl bg-slate-900/90 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer whitespace-nowrap"
+          >
+            <ShieldCheck className="h-4 w-4 text-amber-400" />
+            <span>{t.parentCorner}</span>
+          </button>
+        </div>
       </div>
 
       {/* Upper-center bespoke SVG Title Lockup positioned in sky negative space above Codi & friends */}
